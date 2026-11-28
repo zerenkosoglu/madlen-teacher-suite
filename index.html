@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madlen Teacher Suite — UK Educator Workspace</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="brand-row">
+        <div class="brand-badge">M</div>
+        <span class="brand-title">madlen</span>
+      </div>
+      <div class="nav-group">Teacher Workspace</div>
+      <button type="button" class="side-btn active" data-jump="planner">Lesson Planner</button>
+      <button type="button" class="side-btn" data-jump="chatbot">Teacher Chatbot</button>
+      <button type="button" class="side-btn" data-jump="marker">Essay Marker</button>
+    </div>
+
+    <div class="side-foot">
+      <div class="acct">
+        <div class="avatar">UK</div>
+        <div>
+          <strong>Madlen Suite</strong>
+          <span>UK Curriculum</span>
+        </div>
+      </div>
+      <span class="badge badge-brand" style="font-size:10.5px; padding:2px 7px;">UK</span>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <span class="mobile-logo">madlen</span>
+
+      <nav class="tabs" role="tablist" aria-label="Madlen Teacher Suite Tools">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="planner">Lesson Planner</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="chatbot">Teacher Chatbot</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="marker">Essay Marker</button>
+      </nav>
+
+      <div class="suite-pill">UK Teacher Productivity · British English</div>
+    </header>
+
+    <main class="main">
+      <!-- TAB 1: LESSON PLANNER -->
+      <section id="tab-planner" class="tab-panel active">
+        <div class="hero-head">
+          <div>
+            <h1>What are you teaching next?</h1>
+            <p class="hero-sub">Create structured, classroom-ready UK lesson plans in British English across objectives, slides, activities, and Assessment for Learning.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="lp-reset-btn">New Lesson Plan</button>
+        </div>
+
+        <form id="lp-form" class="composer">
+          <input
+            type="text"
+            id="lp-topic"
+            class="composer-main"
+            placeholder="Enter a lesson topic (e.g. Osmosis in Plant Cells, Macbeth: Ambition, Quadratic Equations)..."
+            required
+          />
+
+          <div class="composer-sub-row">
+            <select id="lp-subject" class="pill-select" aria-label="Subject">
+              <option value="English">Subject: English</option>
+              <option value="Mathematics">Subject: Mathematics</option>
+              <option value="Biology">Subject: Biology</option>
+              <option value="Chemistry">Subject: Chemistry</option>
+              <option value="Physics">Subject: Physics</option>
+              <option value="History">Subject: History</option>
+              <option value="Geography">Subject: Geography</option>
+              <option value="Other">Subject: Other</option>
+            </select>
+
+            <select id="lp-year" class="pill-select" aria-label="Year Group">
+              <option value="Year 7">Year 7 (KS3)</option>
+              <option value="Year 8">Year 8 (KS3)</option>
+              <option value="Year 9">Year 9 (KS3)</option>
+              <option value="Year 10" selected>Year 10 (KS4)</option>
+              <option value="Year 11">Year 11 (KS4)</option>
+              <option value="Year 12">Year 12 (KS5)</option>
+              <option value="Year 13">Year 13 (KS5)</option>
+            </select>
+
+            <select id="lp-board" class="pill-select" aria-label="Curriculum or Exam Board">
+              <option value="National Curriculum">National Curriculum</option>
+              <option value="AQA" selected>Exam Board: AQA</option>
+              <option value="Edexcel">Exam Board: Edexcel</option>
+              <option value="OCR">Exam Board: OCR</option>
+            </select>
+
+            <select id="lp-duration" class="pill-select" aria-label="Lesson Duration">
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60" selected>60 minutes</option>
+              <option value="90">90 minutes</option>
+            </select>
+          </div>
+
+          <div style="padding:8px 0 10px;">
+            <input
+              type="text"
+              id="lp-instructions"
+              placeholder="Optional instructions (e.g. mixed-attainment class, include EAL scaffolds, focus on 6-mark questions)..."
+            />
+          </div>
+
+          <div class="composer-foot">
+            <span style="font-size:12px; color:var(--light);">Generated materials remain saved when switching tabs.</span>
+            <button type="submit" class="btn btn-primary" id="lp-generate-btn">Generate Lesson Plan →</button>
+          </div>
+        </form>
+
+        <div id="lp-error" class="notice notice-rose hidden" style="margin-top:14px;"></div>
+        <div id="lp-loading" class="loading-box hidden" style="margin-top:14px;">
+          <span class="spinner"></span>
+          <span>Preparing your Madlen lesson plan (Sections A–F)...</span>
+        </div>
+
+        <div id="lp-output" class="hidden" style="margin-top:18px;">
+          <div class="card" style="background:var(--warm);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+              <div>
+                <span class="sec-tag">Madlen Lesson Plan</span>
+                <h2 id="lp-out-heading" style="font-family:var(--serif); font-size:20px; color:var(--navy);"></h2>
+                <div id="lp-out-meta" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;"></div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="lp-copy-btn">Copy Full Plan</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="sec-tag">Section A</span>
+            <div class="card-head"><h3 class="card-title">Learning Objectives</h3></div>
+            <ul class="clean-list" id="lp-objectives"></ul>
+          </div>
+
+          <div class="card">
+            <span class="sec-tag">Section B</span>
+            <div class="card-head"><h3 class="card-title">Key Concepts, Vocabulary &amp; Misconceptions</h3></div>
+            <div class="grid-2">
+              <div><label class="fl">Essential Terminology</label><div id="lp-vocab"></div></div>
+              <div><label class="fl">Common Misconceptions &amp; Remedies</label><div id="lp-misconceptions"></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="sec-tag">Section C</span>
+            <div class="card-head">
+              <h3 class="card-title">Five-Slide Presentation Outline</h3>
+              <span class="badge badge-sage">Structured 5-Slide Sequence</span>
+            </div>
+            <div class="slides-grid" id="lp-slides"></div>
+          </div>
+
+          <div class="card">
+            <span class="sec-tag">Section D</span>
+            <div class="card-head"><h3 class="card-title">Classroom Activities</h3></div>
+            <div id="lp-activities"></div>
+          </div>
+
+          <div class="card">
+            <span class="sec-tag">Section E</span>
+            <div class="card-head">
+              <h3 class="card-title">Retrieval Practice &amp; Discussion Questions</h3>
+              <button type="button" class="btn btn-secondary btn-sm" id="lp-toggle-answers">Show Suggested Answers</button>
+            </div>
+            <div class="grid-2">
+              <div><label class="fl">5 Retrieval Practice Questions</label><div id="lp-retrieval"></div></div>
+              <div><label class="fl">3 Classroom Discussion Questions</label><div id="lp-discussion"></div></div>
+            </div>
+            <div id="lp-answers-panel" class="answer-panel hidden"><div id="lp-answers-content"></div></div>
+          </div>
+
+          <div class="card">
+            <span class="sec-tag">Section F</span>
+            <div class="card-head"><h3 class="card-title">Assessment for Learning (AfL)</h3></div>
+            <div id="lp-afl-questions" style="margin-bottom:12px;"></div>
+            <div class="notice notice-sage" id="lp-afl-evidence" style="margin-bottom:12px;"></div>
+            <div class="vocab-item" id="lp-exit-ticket"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TEACHER CHATBOT -->
+      <section id="tab-chatbot" class="tab-panel">
+        <div class="hero-head">
+          <div>
+            <h1>Teacher Chatbot</h1>
+            <p class="hero-sub">Practical teaching drafts, differentiation ideas, and revision strategies adapted to your selected Key Stage.</p>
+          </div>
+        </div>
+
+        <div class="chat-layout">
+          <aside class="card">
+            <div class="card-head"><h2 class="card-title">Key Stage Context</h2></div>
+            <div class="field">
+              <label class="fl" for="chat-ks">Select Key Stage</label>
+              <select id="chat-ks" class="std">
+                <option value="KS2">KS2 (Years 3–6)</option>
+                <option value="KS3" selected>KS3 (Years 7–9)</option>
+                <option value="KS4">KS4 (Years 10–11, GCSE)</option>
+                <option value="KS5">KS5 (Years 12–13, A-Level)</option>
+              </select>
+            </div>
+            <div class="notice notice-amber" style="font-size:12px;">
+              Treat suggestions as adaptable drafts. Always verify statutory curriculum wording and official exam-board specifications directly with the DfE, AQA, Edexcel, or OCR.
+            </div>
+            <label class="fl">Suggested Prompts</label>
+            <div id="chat-prompts" style="display:flex; flex-direction:column; gap:7px;"></div>
+          </aside>
+
+          <div class="card chat-window">
+            <div class="chat-head">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <strong style="font-family:var(--serif); color:var(--navy);">Madlen Teaching Assistant</strong>
+                <span class="badge badge-brand" id="chat-ks-badge">KS3</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="chat-clear-btn">Clear Chat History</button>
+            </div>
+
+            <div class="chat-messages" id="chat-messages"></div>
+
+            <div id="chat-loading" class="hidden" style="padding:10px 16px; border-top:1px solid var(--border); font-size:13px; display:flex; align-items:center; gap:10px;">
+              <span class="spinner"></span><span>Drafting classroom suggestions...</span>
+            </div>
+
+            <div id="chat-error" class="notice notice-rose hidden" style="margin:0 14px 10px;"></div>
+
+            <form class="chat-input-bar" id="chat-form">
+              <input
+                type="text"
+                id="chat-input"
+                style="border-radius:999px;"
+                placeholder="Ask for lesson ideas, SEN/EAL adaptations, or revision activities..."
+                required
+              />
+              <button type="submit" class="btn btn-primary" id="chat-send-btn">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ESSAY MARKER -->
+      <section id="tab-marker" class="tab-panel">
+        <div class="hero-head">
+          <div>
+            <h1>Essay Marker</h1>
+            <p class="hero-sub">Evidence-based assessment across four criteria with verbatim quotations, sentence-level guidance, and editable pupil feedback.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="em-clear-btn">Clear Essay</button>
+        </div>
+
+        <div class="essay-layout">
+          <div class="card" style="border-color:var(--glow); box-shadow:var(--shadow-glow);">
+            <div class="card-head">
+              <h2 class="card-title">Pupil Essay Submission</h2>
+              <span class="badge badge-sage">Evidence-Based Review</span>
+            </div>
+
+            <div class="notice notice-amber" style="font-size:12px;">
+              Please remove all pupil names or identifying details before pasting. Unless an official mark scheme is supplied below, marks are <strong>indicative estimates, not official grades</strong>.
+            </div>
+
+            <div class="grid-3 field">
+              <div>
+                <label class="fl" for="em-subject">Subject</label>
+                <select id="em-subject" class="std">
+                  <option value="English">English</option>
+                  <option value="History">History</option>
+                  <option value="Geography">Geography</option>
+                  <option value="Biology">Biology</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="fl" for="em-year">Year Group</label>
+                <select id="em-year" class="std">
+                  <option value="Year 7">Year 7</option>
+                  <option value="Year 8">Year 8</option>
+                  <option value="Year 9">Year 9</option>
+                  <option value="Year 10" selected>Year 10</option>
+                  <option value="Year 11">Year 11</option>
+                  <option value="Year 12">Year 12</option>
+                  <option value="Year 13">Year 13</option>
+                </select>
+              </div>
+              <div>
+                <label class="fl" for="em-board">Exam Board</label>
+                <select id="em-board" class="std">
+                  <option value="AQA" selected>AQA</option>
+                  <option value="Edexcel">Edexcel</option>
+                  <option value="OCR">OCR</option>
+                  <option value="General">General</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="fl" for="em-question">Assignment Question / Essay Title (Optional)</label>
+              <input type="text" id="em-question" placeholder="e.g. How does Shakespeare present ambition in Macbeth?" />
+            </div>
+
+            <div class="field">
+              <label class="fl" for="em-rubric">Marking Rubric / Assessment Criteria (Optional)</label>
+              <input type="text" id="em-rubric" placeholder="e.g. AO1 critical response &amp; quotes, AO2 writer's methods, AO4 SPaG" />
+            </div>
+
+            <div class="field">
+              <label class="fl" for="em-text">Anonymised Student Essay (Up to 50,000 characters)</label>
+              <textarea id="em-text" rows="11" maxlength="50000" placeholder="Paste the anonymised student essay here..."></textarea>
+              <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--light); margin-top:5px;">
+                <span id="em-counts">0 words · 0 characters</span>
+                <span>Quotations verified against original text</span>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="em-analyse-btn" style="flex:1;">Analyse Essay →</button>
+              <button type="button" class="btn btn-secondary" id="em-analyse-again-btn" disabled>Analyse Again</button>
+            </div>
+          </div>
+
+          <div>
+            <div id="em-error" class="notice notice-rose hidden"></div>
+            <div id="em-loading" class="loading-box hidden">
+              <span class="spinner"></span>
+              <span id="em-loading-text">Evaluating essay across Argument, Structure, Fluency, and SPaG...</span>
+            </div>
+
+            <div id="em-empty" class="card" style="text-align:center; padding:52px 24px;">
+              <strong style="font-family:var(--serif); font-size:17px; color:var(--navy);">Ready for essay assessment</strong>
+              <p style="font-size:13.5px; color:var(--muted); margin-top:6px;">Paste an anonymised student essay on the left and click <strong>Analyse Essay</strong>.</p>
+            </div>
+
+            <div id="em-results" class="hidden">
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <span class="sec-tag" id="em-context-tag">Madlen Assessment</span>
+                    <h3 class="card-title">Criterion Scores</h3>
+                  </div>
+                  <span class="badge badge-brand" id="em-overall-badge"></span>
+                </div>
+                <div class="notice notice-amber" id="em-disclaimer" style="font-size:12.5px;"></div>
+                <div class="grid-2" id="em-criteria-grid"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div><span class="sec-tag">Evidence-Based Inline Feedback</span><h3 class="card-title">Sentences to Improve</h3></div>
+                  <span class="badge badge-rose">Verbatim Quotes</span>
+                </div>
+                <div id="em-inline-issues"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div><span class="sec-tag">Effective Writing</span><h3 class="card-title">Particularly Effective Sentences &amp; Paragraphs</h3></div>
+                  <span class="badge badge-sage">Strengths</span>
+                </div>
+                <div id="em-effective-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div><span class="sec-tag">Editable Student Summary</span><h3 class="card-title">Final Teacher Feedback</h3></div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="em-regen-btn">Regenerate Feedback</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="em-copy-btn">Copy Feedback</button>
+                  </div>
+                </div>
+                <label class="fl" for="em-summary-box">Edit freely before sharing with the pupil:</label>
+                <textarea id="em-summary-box" rows="8" style="background:var(--warm);"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
